@@ -1,0 +1,105 @@
+{
+  "id": "TASK-001",
+  "title": "Add usable dock tree move path",
+  "description": "Implement the missing drag-and-drop move flow so KMind dock items can be moved into folders and the result is persisted in the existing dock tree state.",
+  "issue_id": "ISS-20260524-001",
+  "issue_refs": [
+    "ISS-20260524-002"
+  ],
+  "type": "fix",
+  "priority": "high",
+  "effort": "medium",
+  "action": "Modify index.js to add concrete move helpers named `isDockTreeDescendant()` and `moveDockTreeNode()`, plus dock methods `handleDragStart()`, `handleDragEnd()`, and `handleDropNode()`. In the first patch, support the exact drop semantic `dragged item -> target folder row`: wire `draggable`, `dragstart`, and `dragend` onto item rows, wire `dragover` and `drop` onto folder rows, move the existing node object into `targetFolder.children`, and persist the result through `saveDockTreeState(this.dockTreeState)` without renaming the KMind file.",
+  "status": "completed",
+  "completed_at": null,
+  "actual_duration": null,
+  "scope": "kmind dock tree gap fixes",
+  "focus_paths": [
+    "index.js"
+  ],
+  "read_first": [
+    "index.js",
+    ".workflow/scratch/analyze-gaps-ISS-20260524-001-2026-05-24/context.md",
+    ".workflow/scratch/analyze-gaps-ISS-20260524-002-2026-05-24/context.md",
+    ".workflow/scratch/quick-kmind-panel-tree-grouping-2026-05-24/.task/TASK-002.json",
+    ".workflow/scratch/quick-kmind-panel-tree-grouping-2026-05-24/.task/TASK-003.json"
+  ],
+  "depends_on": [],
+  "wave": 1,
+  "parallel_group": null,
+  "execution_group": null,
+  "executor": "agent",
+  "convergence": {
+    "criteria": [
+      "index.js contains isDockTreeDescendant() and moveDockTreeNode() helpers for dock tree movement",
+      "index.js contains handleDragStart(), handleDragEnd(), and handleDropNode() in KmindDock methods",
+      "index.js contains draggable, dragstart, dragend, dragover, and drop wiring for dragging item rows onto folder rows",
+      "index.js contains handleDropNode() with targetNode.type === \"folder\" and saveDockTreeState(this.dockTreeState) in the drop path"
+    ],
+    "verification": "grep -n \"isDockTreeDescendant\\|moveDockTreeNode\\|handleDragStart\\|handleDragEnd\\|handleDropNode\\|draggable\\|dragstart\\|dragend\\|dragover\\|drop\\|saveDockTreeState\\|docId\" index.js",
+    "definition_of_done": "A KMind item can be dragged onto a folder row inside the dock tree, handleDropNode() moves the existing node object into that folder, and the grouping survives reload through saveDockTreeState(this.dockTreeState)."
+  },
+  "files": [
+    {
+      "path": "index.js",
+      "action": "modify",
+      "target": "KMind dock tree drag/drop path",
+      "change": "Add drag/drop handlers and node-move helpers that mutate and persist the existing dock tree state."
+    }
+  ],
+  "implementation": [
+    "Add guard helpers that reject moving a folder into itself or its descendants and keep item docId values untouched.",
+    "Add a moveDockTreeNode() helper that removes the dragged item node from its current parent and inserts that same node object into `targetFolder.children`.",
+    "Track the active dragged item in KmindDock methods, wire dragstart/dragend on item rows, and wire dragover/drop on folder rows so dropping onto a folder calls handleDropNode(targetNode) and then saveDockTreeState(this.dockTreeState)."
+  ],
+  "test": {
+    "commands": [
+      "grep -n \"isDockTreeDescendant\\|moveDockTreeNode\\|handleDragStart\\|handleDragEnd\\|handleDropNode\\|draggable\\|dragstart\\|dragend\\|dragover\\|drop\" index.js"
+    ],
+    "unit": [],
+    "integration": [],
+    "success_metrics": [
+      "drag/drop handlers are present in index.js",
+      "dock tree movement persists through saveDockTreeState()"
+    ]
+  },
+  "reference": {
+    "pattern": "Existing recursive dock tree renderer and CRUD handlers in index.js",
+    "files": [
+      "index.js"
+    ],
+    "examples": null
+  },
+  "rationale": {
+    "chosen_approach": "Use the existing tree state and persistence helpers so the move fix closes the missing behavior gap without introducing a second state model or file-rename side effects.",
+    "decision_factors": [
+      "restore the reported item-to-folder grouping flow first",
+      "preserve docId stability",
+      "keep the repair local to the bundled dock runtime"
+    ],
+    "tradeoffs": "Same-level reorder can stay minimal or absent in the first patch as long as item-to-folder grouping works."
+  },
+  "risks": [
+    "Drop-target mistakes can create tree loops or orphan nodes, so the move helper must validate ancestry before inserting."
+  ],
+  "code_skeleton": null,
+  "doc_context": {
+    "affected_features": [
+      "KMind dock panel"
+    ],
+    "affected_components": [
+      "dock tree renderer",
+      "dock tree state"
+    ],
+    "affected_requirements": [
+      "drag and move grouping inside the dock tree"
+    ],
+    "adr_ids": []
+  },
+  "meta": {
+    "estimated_time": "50m",
+    "risk": "medium",
+    "autonomous": true,
+    "checkpoint": false
+  }
+}
