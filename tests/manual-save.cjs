@@ -2,6 +2,7 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 const assert = require('node:assert/strict');
 const { Blob, File } = require('node:buffer');
+const saveHelper = require('../scripts/save-performance.cjs')();
 const turn = () => new Promise(resolve => setImmediate(resolve));
 
 function moduleFactory(source, id, context, requireModule) {
@@ -14,7 +15,10 @@ function moduleFactory(source, id, context, requireModule) {
   const exports = {};
   requireModule.d = (object, key, getter) => Object.defineProperty(object, key, { get: getter });
   requireModule.r = () => {};
-  factory({}, exports, requireModule);
+  const originalRequire=requireModule;
+  const wrapped=id=>id==='kmind-save-performance'?saveHelper:originalRequire(id);
+  Object.assign(wrapped,requireModule);
+  factory({}, exports, wrapped);
   return exports;
 }
 
@@ -57,6 +61,7 @@ function moduleFactory(source, id, context, requireModule) {
     const Manual = vm.runInNewContext(`(class {${method}})`, { ...context, an: storage });
     function editor(type) {
       const host = new Manual();
+      host.$store = store;
       host.injectConfig = { type, name: 'test', syDocId: 'doc', doctreeDocPath: type === 'sy-doctree-outlinedoc-dom' ? 'assets/outline.kmind' : 'assets/doc.kmind' };
       host.mindMap = { getData: () => data };
       host.$t = key => key;

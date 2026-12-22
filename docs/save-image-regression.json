@@ -1,0 +1,137 @@
+{
+  "scenario": "folded 13-image branch with count, scrollbar, detail listeners and save serialization",
+  "results": [
+    {
+      "case": "url-rich",
+      "version": "old",
+      "setup_ms": 49.30000000074506,
+      "collapsed_image_loads": 13,
+      "words": 101,
+      "actions": {
+        "expand": {
+          "render_ms": 14.699999999254942,
+          "max_frame_ms": 75,
+          "whole_svg_reads": 1,
+          "bbox_reads": 0
+        },
+        "pan": {
+          "render_ms": 180,
+          "max_frame_ms": 6.400000000000091,
+          "whole_svg_reads": 10,
+          "bbox_reads": 0
+        },
+        "zoom": {
+          "render_ms": 220.39999999850988,
+          "max_frame_ms": 43.700000000000045,
+          "whole_svg_reads": 10,
+          "bbox_reads": 0
+        },
+        "create": {
+          "render_ms": 6.300000000745058,
+          "max_frame_ms": 6.399999999999864,
+          "whole_svg_reads": 1,
+          "bbox_reads": 0
+        }
+      }
+    },
+    {
+      "case": "url-rich",
+      "version": "new",
+      "setup_ms": 39.19999999925494,
+      "collapsed_image_loads": 0,
+      "words": 101,
+      "actions": {
+        "expand": {
+          "render_ms": 13.399999998509884,
+          "max_frame_ms": 43.80000000000007,
+          "whole_svg_reads": 0,
+          "bbox_reads": 1
+        },
+        "pan": {
+          "render_ms": 179.09999999776483,
+          "max_frame_ms": 6.399999999999977,
+          "whole_svg_reads": 0,
+          "bbox_reads": 0
+        },
+        "zoom": {
+          "render_ms": 181.39999999850988,
+          "max_frame_ms": 6.5,
+          "whole_svg_reads": 0,
+          "bbox_reads": 0
+        },
+        "create": {
+          "render_ms": 6.5,
+          "max_frame_ms": 6.5,
+          "whole_svg_reads": 0,
+          "bbox_reads": 1
+        }
+      }
+    },
+    {
+      "case": "embedded-rich",
+      "version": "old",
+      "setup_ms": 1018.6000000014901,
+      "collapsed_image_loads": 0,
+      "words": 101,
+      "actions": {
+        "expand": {
+          "render_ms": 896.9000000022352,
+          "max_frame_ms": 618.5999999999999,
+          "whole_svg_reads": 1,
+          "bbox_reads": 0
+        },
+        "pan": {
+          "render_ms": 178.80000000074506,
+          "max_frame_ms": 6.400000000000091,
+          "whole_svg_reads": 10,
+          "bbox_reads": 0
+        },
+        "zoom": {
+          "render_ms": 183.60000000149012,
+          "max_frame_ms": 6.400000000000091,
+          "whole_svg_reads": 10,
+          "bbox_reads": 0
+        },
+        "create": {
+          "render_ms": 66.69999999925494,
+          "max_frame_ms": 43.70000000000027,
+          "whole_svg_reads": 1,
+          "bbox_reads": 0
+        }
+      }
+    },
+    {
+      "case": "embedded-rich",
+      "version": "new",
+      "setup_ms": 281.30000000074506,
+      "collapsed_image_loads": 0,
+      "words": 101,
+      "actions": {
+        "expand": {
+          "render_ms": 89,
+          "max_frame_ms": 81.19999999999993,
+          "whole_svg_reads": 0,
+          "bbox_reads": 1
+        },
+        "pan": {
+          "render_ms": 182.60000000149012,
+          "max_frame_ms": 6.399999999999864,
+          "whole_svg_reads": 0,
+          "bbox_reads": 0
+        },
+        "zoom": {
+          "render_ms": 183.19999999925494,
+          "max_frame_ms": 6.400000000000091,
+          "whole_svg_reads": 0,
+          "bbox_reads": 0
+        },
+        "create": {
+          "render_ms": 8.199999999254942,
+          "max_frame_ms": 25,
+          "whole_svg_reads": 0,
+          "bbox_reads": 1
+        }
+      }
+    }
+  ]
+}

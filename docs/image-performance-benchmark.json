@@ -1,0 +1,236 @@
+{
+  "baseline_commit": "b2ed35fedfb9a5fac36b4729d8076f6c35fbbfef",
+  "full_run": {
+    "fixture": {
+      "width": 1600,
+      "height": 1200,
+      "bytes": 1309611
+    },
+    "results": [
+      {
+        "count": 10,
+        "version": "baseline",
+        "render_ms": 54.1,
+        "images_ready_ms": 105.5,
+        "pan_zoom_frame_ms": {
+          "average": 8.186666666592162,
+          "maximum": 42.19999999925494
+        }
+      },
+      {
+        "count": 10,
+        "version": "optimized",
+        "render_ms": 51,
+        "images_ready_ms": 348,
+        "pan_zoom_frame_ms": {
+          "average": 6.143333333358169,
+          "maximum": 6.600000001490116
+        },
+        "stats": {
+          "requests": 10,
+          "decoded": 10,
+          "memoryHits": 0,
+          "diskHits": 0,
+          "thumbnails": 10,
+          "fallbacks": 0,
+          "flushes": 6,
+          "maxConcurrent": 2
+        },
+        "reopen_ready_ms": 140.3,
+        "reopen_stats": {
+          "requests": 10,
+          "decoded": 0,
+          "memoryHits": 0,
+          "diskHits": 10,
+          "thumbnails": 0,
+          "fallbacks": 0,
+          "flushes": 8,
+          "maxConcurrent": 2
+        }
+      },
+      {
+        "count": 50,
+        "version": "baseline",
+        "render_ms": 122.1,
+        "images_ready_ms": 372.4,
+        "pan_zoom_frame_ms": {
+          "average": 8.833333333333334,
+          "maximum": 84.30000000074506
+        }
+      },
+      {
+        "count": 50,
+        "version": "optimized",
+        "render_ms": 114.8,
+        "images_ready_ms": 1594.2,
+        "pan_zoom_frame_ms": {
+          "average": 6.119999999925494,
+          "maximum": 6.400000002235174
+        },
+        "stats": {
+          "requests": 50,
+          "decoded": 50,
+          "memoryHits": 0,
+          "diskHits": 0,
+          "thumbnails": 50,
+          "fallbacks": 0,
+          "flushes": 35,
+          "maxConcurrent": 2
+        },
+        "reopen_ready_ms": 498.3,
+        "reopen_stats": {
+          "requests": 50,
+          "decoded": 0,
+          "memoryHits": 0,
+          "diskHits": 50,
+          "thumbnails": 0,
+          "fallbacks": 0,
+          "flushes": 29,
+          "maxConcurrent": 2
+        }
+      },
+      {
+        "count": 100,
+        "version": "baseline",
+        "render_ms": 220.5,
+        "images_ready_ms": 701.7,
+        "pan_zoom_frame_ms": {
+          "average": 11.953333333383004,
+          "maximum": 176.59999999776483
+        }
+      },
+      {
+        "count": 100,
+        "version": "optimized",
+        "render_ms": 182.7,
+        "images_ready_ms": 3514.2,
+        "pan_zoom_frame_ms": {
+          "average": 6.126666666815678,
+          "maximum": 10.100000001490116
+        },
+        "stats": {
+          "requests": 100,
+          "decoded": 100,
+          "memoryHits": 0,
+          "diskHits": 0,
+          "thumbnails": 100,
+          "fallbacks": 0,
+          "flushes": 61,
+          "maxConcurrent": 2
+        },
+        "reopen_ready_ms": 1251.5,
+        "reopen_stats": {
+          "requests": 100,
+          "decoded": 0,
+          "memoryHits": 0,
+          "diskHits": 100,
+          "thumbnails": 0,
+          "fallbacks": 0,
+          "flushes": 60,
+          "maxConcurrent": 2
+        }
+      }
+    ]
+  },
+  "confirm_50": {
+    "fixture": {
+      "width": 1600,
+      "height": 1200,
+      "bytes": 1309611
+    },
+    "results": [
+      {
+        "count": 50,
+        "version": "baseline",
+        "render_ms": 121,
+        "images_ready_ms": 354,
+        "pan_zoom_frame_ms": {
+          "average": 8.606666666641832,
+          "maximum": 67.19999999925494
+        }
+      },
+      {
+        "count": 50,
+        "version": "optimized",
+        "render_ms": 113.2,
+        "images_ready_ms": 1601.5,
+        "pan_zoom_frame_ms": {
+          "average": 6.133333333333334,
+          "maximum": 6.399999998509884
+        },
+        "stats": {
+          "requests": 50,
+          "decoded": 50,
+          "memoryHits": 0,
+          "diskHits": 0,
+          "thumbnails": 50,
+          "fallbacks": 0,
+          "flushes": 34,
+          "maxConcurrent": 2
+        },
+        "reopen_ready_ms": 571.6,
+        "reopen_stats": {
+          "requests": 50,
+          "decoded": 0,
+          "memoryHits": 0,
+          "diskHits": 50,
+          "thumbnails": 0,
+          "fallbacks": 0,
+          "flushes": 35,
+          "maxConcurrent": 2
+        }
+      }
+    ]
+  },
+  "final_smoke": {
+    "baseline_ref": "b2ed35fedfb9a5fac36b4729d8076f6c35fbbfef",
+    "fixture": {
+      "width": 1600,
+      "height": 1200,
+      "bytes": 1309611
+    },
+    "results": [
+      {
+        "count": 10,
+        "version": "baseline",
+        "render_ms": 62.2,
+        "images_ready_ms": 128.2,
+        "pan_zoom_frame_ms": {
+          "average": 8.306666666641831,
+          "maximum": 53.100000001490116
+        }
+      },
+      {
+        "count": 10,
+        "version": "optimized",
+        "render_ms": 51.1,
+        "images_ready_ms": 351.7,
+        "pan_zoom_frame_ms": {
+          "average": 6.166666666542491,
+          "maximum": 6.400000002235174
+        },
+        "stats": {
+          "requests": 10,
+          "decoded": 10,
+          "memoryHits": 0,
+          "diskHits": 0,
+          "thumbnails": 10,
+          "fallbacks": 0,
+          "flushes": 8,
+          "maxConcurrent": 2
+        },
+        "reopen_ready_ms": 147,
+        "reopen_stats": {
+          "requests": 10,
+          "decoded": 0,
+          "memoryHits": 0,
+          "diskHits": 10,
+          "thumbnails": 0,
+          "fallbacks": 0,
+          "flushes": 6,
+          "maxConcurrent": 2
+        }
+      }
+    ]
+  }
+}

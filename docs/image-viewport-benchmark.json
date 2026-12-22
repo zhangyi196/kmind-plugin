@@ -1,0 +1,122 @@
+{
+  "comparison": "phase-one versus viewport optimization",
+  "results": [
+    {
+      "case": "separate-nodes",
+      "version": "old",
+      "total_images": 100,
+      "visible_ready_ms": 3359.5,
+      "stats": {
+        "requests": 100,
+        "decoded": 100,
+        "memoryHits": 0,
+        "diskHits": 0,
+        "thumbnails": 100,
+        "fallbacks": 0,
+        "flushes": 62,
+        "maxConcurrent": 2
+      },
+      "export_bounds": {
+        "width": 512.3333740234375,
+        "height": 14495
+      }
+    },
+    {
+      "case": "separate-nodes",
+      "version": "new",
+      "total_images": 100,
+      "visible_ready_ms": 469.7,
+      "stats": {
+        "requests": 10,
+        "decoded": 10,
+        "memoryHits": 0,
+        "diskHits": 0,
+        "thumbnails": 10,
+        "fallbacks": 0,
+        "flushes": 7,
+        "maxConcurrent": 2,
+        "viewportRefreshes": 3,
+        "visibleImages": 10,
+        "deferredImages": 90,
+        "cancelledQueued": 0
+      },
+      "export_bounds": {
+        "width": 512.3333740234375,
+        "height": 14495
+      },
+      "after_pan_stats": {
+        "requests": 16,
+        "decoded": 16,
+        "memoryHits": 10,
+        "diskHits": 0,
+        "thumbnails": 16,
+        "fallbacks": 0,
+        "flushes": 12,
+        "maxConcurrent": 2,
+        "viewportRefreshes": 25,
+        "visibleImages": 10,
+        "deferredImages": 90,
+        "cancelledQueued": 0
+      }
+    },
+    {
+      "case": "rich-single-node",
+      "version": "old",
+      "total_images": 120,
+      "visible_ready_ms": 4406.8,
+      "stats": {
+        "requests": 120,
+        "decoded": 120,
+        "memoryHits": 0,
+        "diskHits": 0,
+        "thumbnails": 120,
+        "fallbacks": 0,
+        "flushes": 72,
+        "maxConcurrent": 2
+      },
+      "export_bounds": {
+        "width": 560,
+        "height": 17882
+      }
+    },
+    {
+      "case": "rich-single-node",
+      "version": "new",
+      "total_images": 120,
+      "visible_ready_ms": 362.5,
+      "stats": {
+        "requests": 11,
+        "decoded": 11,
+        "memoryHits": 0,
+        "diskHits": 0,
+        "thumbnails": 11,
+        "fallbacks": 0,
+        "flushes": 8,
+        "maxConcurrent": 2,
+        "viewportRefreshes": 3,
+        "visibleImages": 11,
+        "deferredImages": 109,
+        "cancelledQueued": 0
+      },
+      "export_bounds": {
+        "width": 560,
+        "height": 17882
+      },
+      "after_pan_stats": {
+        "requests": 17,
+        "decoded": 17,
+        "memoryHits": 11,
+        "diskHits": 0,
+        "thumbnails": 17,
+        "fallbacks": 0,
+        "flushes": 13,
+        "maxConcurrent": 2,
+        "viewportRefreshes": 25,
+        "visibleImages": 11,
+        "deferredImages": 109,
+        "cancelledQueued": 0
+      }
+    }
+  ],
+  "baseline_type": "phase-one-bundle"
+}

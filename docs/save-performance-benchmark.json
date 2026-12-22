@@ -1,0 +1,72 @@
+{
+  "scenario": "actual shipped store, backend and editor handlers; 13 embedded images; three camera bursts and ten edits",
+  "results": [
+    {
+      "camera": {
+        "max_frame_ms": 318.6999999999998,
+        "writes": 3,
+        "publishes": 0,
+        "elapsed_ms": 3742.699999999255
+      },
+      "edits": {
+        "max_frame_ms": 481.1999999999998,
+        "writes": 10
+      },
+      "stats": null,
+      "complete_images": true,
+      "latest_mirror": true,
+      "version": "old",
+      "widget": false
+    },
+    {
+      "camera": {
+        "max_frame_ms": 14,
+        "writes": 3,
+        "publishes": 0,
+        "elapsed_ms": 3750.5
+      },
+      "edits": {
+        "max_frame_ms": 43.69999999999982,
+        "writes": 1
+      },
+      "stats": {
+        "serializations": 5,
+        "workerSerializations": 5,
+        "fullTransfers": 2,
+        "metadataTransfers": 3,
+        "fallbackSerializations": 0,
+        "writes": 5,
+        "coalesced": 51
+      },
+      "complete_images": true,
+      "latest_mirror": true,
+      "version": "new",
+      "widget": false
+    },
+    {
+      "camera": {
+        "max_frame_ms": 6.400000000000546,
+        "writes": 3,
+        "publishes": 0,
+        "elapsed_ms": 3752.099999997765
+      },
+      "edits": {
+        "max_frame_ms": 50,
+        "writes": 1
+      },
+      "stats": {
+        "serializations": 5,
+        "workerSerializations": 5,
+        "fullTransfers": 2,
+        "metadataTransfers": 3,
+        "fallbackSerializations": 0,
+        "writes": 5,
+        "coalesced": 51
+      },
+      "complete_images": true,
+      "latest_mirror": true,
+      "version": "new",
+      "widget": true
+    }
+  ]
+}
