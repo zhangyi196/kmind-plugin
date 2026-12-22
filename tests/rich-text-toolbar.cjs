@@ -77,7 +77,7 @@ for(const file of ['index.js','app/js/chunk-df089062.js']){
  const source=fs.readFileSync(file,'utf8');
  function rendererBefore(name){const p=source.indexOf('name:"'+name+'"'),start=source.lastIndexOf('=function(){',p)+1,tail=/},\w+=\[\],|},\w+=\[\];const/.exec(source.slice(start));assert.ok(tail);return vm.runInNewContext('('+source.slice(start,start+tail.index+1)+')')}
  const p=source.indexOf('name:"RichTextToolbar"'),start=source.indexOf('methods:{',p)+9,last='removeFormat(){this.applyRichTextFormat({},!0)}',end=source.indexOf(last,start)+last.length;
- const methods=vm.runInNewContext('({'+source.slice(start,end)+'})',{clearTimeout(){},setTimeout(){},window:{innerWidth:1200}});
+ const methods=vm.runInNewContext('({'+source.slice(start,end)+'})',{kmindRecentColors:{remember(){}},clearTimeout(){},setTimeout(){},window:{innerWidth:1200}});
  const commands=[],rich={node:{},showTextEdit:true,range:null,lastRange:null,formatText(value){commands.push({value,range:this.range})}};
  const view={...methods,mindMap:{richText:rich,opt:{}},savedRichTextSelection:{node:rich.node,range:{index:2,length:8}},formatInfo:{},fontFamilyList:[{name:'Arial',value:'Arial'}],fontSizeList:[24],alignList:[{name:'right',value:'right'}],activeFormatPanel:'color',_l:(list,fn)=>list.map(fn),_v:x=>x,_s:String,$t:x=>x};
  for(const key of Object.keys(methods))view[key]=methods[key].bind(view);

@@ -58,7 +58,7 @@ for (const file of ['index.js', 'app/js/chunk-df089062.js']) {
   function element(tag, data, children) { return { tag, data: data || {}, children: children || [] }; }
   const state = { showToolbar: true, isMobile: false, globalConfig: {}, style: { left: '100px', top: '100px' }, readonly: false, activeNodes: [b], recentIcons: [item('memory')], buttonList: [], handleRecentIcon(selected) { this.clicked = selected; } };
   const view = { _self: { _c: element, _setupProxy: state }, _e: () => null, _l: (list, fn) => list.map(fn), $t: key => key, showAddNodeBtn: false };
-  const tree = render.call(view), row = tree.children[0];
+  const tree = render.call(view), row = tree.children.find(child => child?.data?.staticClass === "recent-node-icons");
   assert.equal(row.data.staticClass, 'recent-node-icons');
   assert.equal(row.children.length, 1); assert.equal(row.children[0].tag, 'button');
   row.children[0].data.on.click({ stopPropagation() {} }); assert.equal(state.clicked.id, 'status_memory');
