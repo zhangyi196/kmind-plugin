@@ -31,8 +31,8 @@ class Handler(BaseHTTPRequestHandler):
  def log_message(self,*_):pass
 server=ThreadingHTTPServer(('127.0.0.1',0),Handler);Thread(target=server.serve_forever,daemon=True).start();origin=f'http://127.0.0.1:{server.server_port}'
 SETUP=r'''async ({kind})=>{
- const images=kind==='url-rich'?null:await(await fetch('/payload')).json();
- const children=Array.from({length:13},(_,i)=>{const src=images?'data:image/jpeg;base64,'+images[i]:location.origin+'/images/'+i+'.jpg';return {data:kind==='embedded-native'?{text:'image '+i,image:src,imageSize:{width:1600,height:1200}}:{text:`<p>image ${i}<img src="${src}" width="180" height="135"></p>`,richText:true},children:[]}});
+ const images=kind.startsWith('url-')?null:await(await fetch('/payload')).json();
+ const children=Array.from({length:13},(_,i)=>{const src=images?'data:image/jpeg;base64,'+images[i]:location.origin+'/images/'+i+'.jpg';return {data:kind.endsWith('-native')?{text:'image '+i,image:src,imageSize:{width:1600,height:1200}}:{text:`<p>image ${i}<img src="${src}" width="180" height="135"></p>`,richText:true},children:[]}});
  const start=performance.now();const MindMap=module.exports('7145').a;
  window.map=new MindMap({el:document.getElementById('map'),data:{data:{text:'root'},children:[{data:{text:'艺术家',expand:false},children}]}});
  const helper=module.exports.m['kmind-interaction-performance']?module.exports('kmind-interaction-performance'):null;
@@ -64,7 +64,7 @@ ACTION=r'''async type=>{
  const render=performance.now()-start;await new Promise(r=>setTimeout(r,220));running=false;
  return {render_ms:render,max_frame_ms:Math.max(...frames),whole_svg_reads:wholeReads,bbox_reads:bboxReads};
 }'''
-IDLE="!cache.active&&!cache.queue.length&&!cache.pendingDom.size&&cache.frame===null&&cache.viewportFrame===null&&!cache.resumeTimer"
+IDLE="!cache.active&&!cache.queue.length&&!cache.pendingDom.size&&cache.frame===null&&cache.viewportFrame===null&&!cache.resumeTimer && !cache.viewIdleTimer"
 results=[]
 with sync_playwright() as p:
  browser=p.chromium.launch(executable_path=r'C:\Program Files\Google\Chrome\Application\chrome.exe',headless=True)
@@ -73,7 +73,7 @@ with sync_playwright() as p:
    context=browser.new_context(viewport={'width':1200,'height':800});page=context.new_page();page.on('pageerror',lambda error:print('PAGE ERROR',error,flush=True));page.goto(origin);page.evaluate('window.module={exports:{}}');page.add_script_tag(url=origin+'/engine/'+version);page.add_script_tag(url=origin+'/adapters/'+version)
    page.evaluate(SETUP,{'kind':kind});page.wait_for_timeout(200)
    record={'case':kind,'version':version,'setup_ms':page.evaluate('setupMs'),'collapsed_image_loads':page.evaluate("performance.getEntriesByType('resource').filter(e=>e.initiatorType==='img').length"),'words':page.evaluate('counter.words'),'actions':{}}
-   if kind=='url-rich' and version=='new':assert record['collapsed_image_loads']==0,record
+   if kind.startswith('url-') and version=='new':assert record['collapsed_image_loads']==0,record
    for action in ['expand','pan','zoom','create']:
     page.evaluate('wholeReads=0;bboxReads=0');record['actions'][action]=page.evaluate(ACTION,action)
     if action=='expand':page.wait_for_function(IDLE,timeout=60000)

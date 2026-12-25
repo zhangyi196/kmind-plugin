@@ -80,7 +80,7 @@ with sync_playwright() as playwright:
         return context,page
     def settle(page, version):
         if version != 'baseline':
-            page.wait_for_function("!module.exports('kmind-image-performance').manager(map).active && !module.exports('kmind-image-performance').manager(map).queue.length && !module.exports('kmind-image-performance').manager(map).pendingDom.size && module.exports('kmind-image-performance').manager(map).viewportFrame===null && module.exports('kmind-image-performance').manager(map).frame===null", timeout=90000)
+            page.wait_for_function("!module.exports('kmind-image-performance').manager(map).active && !module.exports('kmind-image-performance').manager(map).queue.length && !module.exports('kmind-image-performance').manager(map).pendingDom.size && module.exports('kmind-image-performance').manager(map).viewportFrame===null && module.exports('kmind-image-performance').manager(map).frame===null && !module.exports('kmind-image-performance').manager(map).viewIdleTimer && !module.exports('kmind-image-performance').manager(map).resumeTimer", timeout=90000)
         return page.evaluate(READY)
     for count in map(int,args.counts.split(',')):
         for version in ['baseline','optimized']:

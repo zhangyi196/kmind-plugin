@@ -1,0 +1,107 @@
+{
+  "before_bytes": 3615675,
+  "after_bytes": 1079,
+  "migration_ms": 806,
+  "paths": [
+    "/assets/kmind-image-b839d4ee6385c13fa0b0bca4d6b00527880a1e1a2d1a8b27d47d17f624f34f7d-20000101000000-b839d4e.png",
+    "/assets/kmind-image-2f418cb1d5187b7502bcfde987b316ac0e7e660a44038950fba26075bac9c1ae-20000101000000-2f418cb.png",
+    "/assets/kmind-image-9320b3cb9bb6f9b3f1aad93db14c448248c6a8983bbc475a187a93b3961eabc1-20000101000000-9320b3c.png",
+    "/assets/kmind-image-c99d92e9456bc2287ef23cd3fd834af4cbd323206bba5b71ec79186ede416b94-20000101000000-c99d92e.png",
+    "/assets/kmind-image-a77a283747d190a842d61aad368c39229bfa1cbc47b3c7b9ba96c09bf272d934-20000101000000-a77a283.png",
+    "/assets/kmind-image-336da52546190d810f7985459068c967444bc5e17660ff0880fe1bd2d930e1e3-20000101000000-336da52.png",
+    "/assets/kmind-image-df728878e04de172ba47499d909bc34143d14aa22464b9dd049e8734d6bca877-20000101000000-df72887.png",
+    "/assets/kmind-image-417de475e593ed28bffc36cc707a674e208bc6ae363ce1a9908faccb04b41872-20000101000000-417de47.png",
+    "/assets/kmind-image-c0606034baaaea3e9886a18dd7bd808d164af24af0fe6a81ba766f4832ca72b0-20000101000000-c060603.png",
+    "/assets/kmind-image-acdd0c89236a626b9f511763a1789d879e53d3465b96a2c020e8ed2e58c890ff-20000101000000-acdd0c8.png",
+    "/assets/kmind-image-e3c1e1b1f0c491bfc12ef0e717af144890455c76069fd73468761299b598e2c6-20000101000000-e3c1e1b.png",
+    "/assets/kmind-image-403805f2c921f5e3ce90baaab82af9759c7bacd5ceae4f94717a86fa264d3f19-20000101000000-403805f.png",
+    "/assets/kmind-image-02d45818417c9fc5be4bc855a9013cf26ca4a2b9ea297717585cef5f839528dc-20000101000000-02d4581.png",
+    "/assets/kmind-image-d1a78c75f168e7584a9a4a09191c36636b3b359f2fe7277502cd0d5b0da32622-20000101000000-d1a78c7.png"
+  ],
+  "worker": {
+    "serializations": 10,
+    "workerSerializations": 10,
+    "fullTransfers": 10,
+    "metadataTransfers": 0,
+    "fallbackSerializations": 0,
+    "writes": 0,
+    "coalesced": 0
+  },
+  "complete_export": true,
+  "source_unchanged": true,
+  "branch13": {
+    "before_bytes": 12395537,
+    "after_bytes": 2866,
+    "migration_ms": 792.2999999970198,
+    "paths": [
+      "/assets/kmind-image-b839d4ee6385c13fa0b0bca4d6b00527880a1e1a2d1a8b27d47d17f624f34f7d-20000101000000-b839d4e.png",
+      "/assets/kmind-image-2f418cb1d5187b7502bcfde987b316ac0e7e660a44038950fba26075bac9c1ae-20000101000000-2f418cb.png",
+      "/assets/kmind-image-9320b3cb9bb6f9b3f1aad93db14c448248c6a8983bbc475a187a93b3961eabc1-20000101000000-9320b3c.png",
+      "/assets/kmind-image-c99d92e9456bc2287ef23cd3fd834af4cbd323206bba5b71ec79186ede416b94-20000101000000-c99d92e.png",
+      "/assets/kmind-image-a77a283747d190a842d61aad368c39229bfa1cbc47b3c7b9ba96c09bf272d934-20000101000000-a77a283.png",
+      "/assets/kmind-image-336da52546190d810f7985459068c967444bc5e17660ff0880fe1bd2d930e1e3-20000101000000-336da52.png",
+      "/assets/kmind-image-df728878e04de172ba47499d909bc34143d14aa22464b9dd049e8734d6bca877-20000101000000-df72887.png",
+      "/assets/kmind-image-417de475e593ed28bffc36cc707a674e208bc6ae363ce1a9908faccb04b41872-20000101000000-417de47.png",
+      "/assets/kmind-image-c0606034baaaea3e9886a18dd7bd808d164af24af0fe6a81ba766f4832ca72b0-20000101000000-c060603.png",
+      "/assets/kmind-image-acdd0c89236a626b9f511763a1789d879e53d3465b96a2c020e8ed2e58c890ff-20000101000000-acdd0c8.png",
+      "/assets/kmind-image-e3c1e1b1f0c491bfc12ef0e717af144890455c76069fd73468761299b598e2c6-20000101000000-e3c1e1b.png",
+      "/assets/kmind-image-403805f2c921f5e3ce90baaab82af9759c7bacd5ceae4f94717a86fa264d3f19-20000101000000-403805f.png",
+      "/assets/kmind-image-02d45818417c9fc5be4bc855a9013cf26ca4a2b9ea297717585cef5f839528dc-20000101000000-02d4581.png"
+    ],
+    "save_samples": {
+      "inline": [
+        {
+          "dispatch_ms": 10.299999997019768,
+          "total_ms": 72.79999999701977,
+          "bytes": 12395566
+        },
+        {
+          "dispatch_ms": 12.600000001490116,
+          "total_ms": 106,
+          "bytes": 12395566
+        },
+        {
+          "dispatch_ms": 13.899999998509884,
+          "total_ms": 62.899999998509884,
+          "bytes": 12395566
+        }
+      ],
+      "references": [
+        {
+          "dispatch_ms": 0.10000000149011612,
+          "total_ms": 0.10000000149011612,
+          "bytes": 2895
+        },
+        {
+          "dispatch_ms": 0,
+          "total_ms": 0.10000000149011612,
+          "bytes": 2895
+        },
+        {
+          "dispatch_ms": 0,
+          "total_ms": 0.20000000298023224,
+          "bytes": 2895
+        }
+      ]
+    }
+  },
+  "editor": {
+    "migration": true,
+    "confirmed_save": true,
+    "new_image": true,
+    "restored": true,
+    "concurrent_edit_preserved": true,
+    "failed_write_rolled_back": true,
+    "registry_id": "20261226002625-0mzzm6y",
+    "before_bytes": 1802417,
+    "restored_bytes": 1802787
+  },
+  "missing_sync": {
+    "placeholder": true,
+    "retry": true,
+    "path": "/assets/kmind-image-d1a78c75f168e7584a9a4a09191c36636b3b359f2fe7277502cd0d5b0da32622-20000101000000-d1a78c7.png"
+  },
+  "actual_unused_scan_passed": true,
+  "closed_registry_scan_passed": true,
+  "actual_cleanup_passed": true
+}

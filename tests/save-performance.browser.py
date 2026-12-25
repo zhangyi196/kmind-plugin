@@ -39,7 +39,7 @@ SETUP=r'''async ({version,widget})=>{
  const ctx={isNewKMind:false,dataChangeNum:2,senderId:'mirror',injectConfig:{type:'sy-doctree-doc-dom',name:'test',syDocId:'test',doctreeDocPath:'assets/test.kmind'},$store:store,logData:logger,logMirror:logger,
  mindMap:{getData(){return req('kmind-interaction-performance').cloneJSON(doc)}},safeStringify:JSON.stringify,
  $bus:{$on(n,fn){listeners.set(n,fn)},$off(n){listeners.delete(n)}},handleSaveHistory(){historyCalls++;return store.getters.mindMapFullDataWithConfig},handlePublish(text){sender.postMessage(text)},handleUpdateDocTreeKMindSearchBlock(){}};
- const methods=new Function('an','kmindSavePerformance','return ({'+binding+'})')(storage,save);methods.bindSaveEvent.call(ctx);
+ const methods=new Function('an','kmindSavePerformance','kmindImageResources','n','return ({'+binding+'})')(storage,save,req.m['kmind-image-resources']?req('kmind-image-resources'):null,req);methods.bindSaveEvent.call(ctx);
  window.fire=(name,data)=>listeners.get(name)(data);window.store=store;window.save=save;window.ctx=ctx;window.storage=storage;
  fire('data_change',{});await new Promise(r=>setTimeout(r,1000));
  window.initialWrites=writes.length;window.initialTransfers=save?save.stats.fullTransfers:0;

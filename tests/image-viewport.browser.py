@@ -35,7 +35,7 @@ INIT=r'''async ({count,rich,mode})=>{
  await new Promise(resolve=>map.on('node_tree_render_end',resolve));
  window.originalData=JSON.stringify(map.getData());window.cache=module.exports('kmind-image-performance').manager(map);
 }'''
-IDLE="!cache.active && !cache.queue.length && !cache.pendingDom.size && cache.frame===null && (cache.viewportFrame===undefined || cache.viewportFrame===null) && !cache.resumeTimer"
+IDLE="!cache.active && !cache.queue.length && !cache.pendingDom.size && cache.frame===null && (cache.viewportFrame===undefined || cache.viewportFrame===null) && !cache.resumeTimer && !cache.viewIdleTimer"
 results=[]
 with sync_playwright() as p:
  browser=p.chromium.launch(executable_path=r'C:\Program Files\Google\Chrome\Application\chrome.exe',headless=True)

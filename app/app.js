@@ -39,7 +39,7 @@ function createSavePerformance(env = globalThis) {
     tags.set(data,key); return data;
   }
   function resetDocument(state, text) {state.kmindDocumentData=null;state.mindMapDataJson=text;parsed.delete(state);}
-  const workerSource = `const documents=new Map();onmessage=({data:m})=>{try{if(m.base)documents.set(m.key,m.base);const base=documents.get(m.key);if(!base)throw Error('Missing document');const text=JSON.stringify({...base,...m.meta});const blob=new Blob([text],{type:'application/json'});postMessage({id:m.id,text:m.text?text:null,blob});}catch(error){postMessage({id:m.id,error:String(error.message||error)})}};`;
+  const workerSource = `const documents=new Map();onmessage=({data:m})=>{try{if(m.evict)documents.delete(m.evict);if(m.base)documents.set(m.key,m.base);const base=documents.get(m.key);if(!base)throw Error('Missing document');const text=JSON.stringify({...base,...m.meta});const blob=new Blob([text],{type:'application/json'});postMessage({id:m.id,text:m.text?text:null,blob});}catch(error){postMessage({id:m.id,error:String(error.message||error)})}};`;
   function failWorker() {
     disabled=true;
     if(worker)worker.terminate();worker=null;
@@ -68,11 +68,13 @@ function createSavePerformance(env = globalThis) {
       if(target)try{
         const meta={};for(const k of Object.keys(data))if(k!=='root'&&k!=='roots')meta[k]=data[k];
         const cacheKey=key || 'uncached-'+(++serial), id=++serial;
-        // Bound retained worker data; re-upload full roots after a cache reset.
-        if(workerKeys.size>=4&&!workerKeys.has(cacheKey)) {failWorker();disabled=false;return serializeFallback(data,includeText);}
+        // Messages are ordered in the worker. Evict only the least recently used
+        // root version in the new message; never terminate pending writes.
+        let evict;
+        if(workerKeys.size>=4&&!workerKeys.has(cacheKey)){evict=workerKeys.values().next().value;workerKeys.delete(evict);}
         const full=!workerKeys.has(cacheKey);
-        const message={id,key:cacheKey,meta,text:includeText};
-        if(full){message.base={root:data.root,roots:data.roots};workerKeys.add(cacheKey);stats.fullTransfers++;}else stats.metadataTransfers++;
+        const message={id,key:cacheKey,meta,text:includeText,evict};
+        if(full){message.base={root:data.root,roots:data.roots};workerKeys.add(cacheKey);stats.fullTransfers++;}else {workerKeys.delete(cacheKey);workerKeys.add(cacheKey);stats.metadataTransfers++;}
         stats.workerSerializations++;
         return await new Promise((resolve,reject)=>{
           const timer=env.setTimeout(failWorker,30000);pending.set(id,{resolve,reject,timer});

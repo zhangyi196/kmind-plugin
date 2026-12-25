@@ -58,7 +58,7 @@ function moduleFactory(source, id, context, requireModule) {
     })[id] || {});
     const a = ui.indexOf('async manualSave(){'), b = ui.indexOf('isEnableMultiRootType(){', a);
     const method = ui.slice(a, b).replace(/,$/, '');
-    const Manual = vm.runInNewContext(`(class {${method}})`, { ...context, an: storage });
+    const Manual = vm.runInNewContext(`(class {${method}})`, { ...context, an: storage, kmindImageResources: require('../scripts/image-resources.cjs')() });
     function editor(type) {
       const host = new Manual();
       host.$store = store;

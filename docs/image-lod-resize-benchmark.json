@@ -1,0 +1,271 @@
+{
+  "scenario": "folded 13-image branch with count, scrollbar, detail listeners and save serialization",
+  "results": [
+    {
+      "case": "url-native",
+      "version": "old",
+      "setup_ms": 37.399999998509884,
+      "collapsed_image_loads": 0,
+      "words": 101,
+      "actions": {
+        "expand": {
+          "render_ms": 31,
+          "max_frame_ms": 50.10000000000002,
+          "whole_svg_reads": 0,
+          "bbox_reads": 1
+        },
+        "pan": {
+          "render_ms": 179.19999999552965,
+          "max_frame_ms": 6.5,
+          "whole_svg_reads": 0,
+          "bbox_reads": 0
+        },
+        "zoom": {
+          "render_ms": 182.79999999701977,
+          "max_frame_ms": 6.400000000000091,
+          "whole_svg_reads": 0,
+          "bbox_reads": 0
+        },
+        "create": {
+          "render_ms": 5,
+          "max_frame_ms": 6.5,
+          "whole_svg_reads": 0,
+          "bbox_reads": 1
+        }
+      }
+    },
+    {
+      "case": "url-native",
+      "version": "new",
+      "setup_ms": 38.19999999552965,
+      "collapsed_image_loads": 0,
+      "words": 101,
+      "actions": {
+        "expand": {
+          "render_ms": 30.100000001490116,
+          "max_frame_ms": 18.80000000000001,
+          "whole_svg_reads": 0,
+          "bbox_reads": 1
+        },
+        "pan": {
+          "render_ms": 183.60000000149012,
+          "max_frame_ms": 6.399999999999977,
+          "whole_svg_reads": 0,
+          "bbox_reads": 0
+        },
+        "zoom": {
+          "render_ms": 183.20000000298023,
+          "max_frame_ms": 6.400000000000091,
+          "whole_svg_reads": 0,
+          "bbox_reads": 0
+        },
+        "create": {
+          "render_ms": 4.399999998509884,
+          "max_frame_ms": 6.5,
+          "whole_svg_reads": 0,
+          "bbox_reads": 1
+        }
+      }
+    },
+    {
+      "case": "url-rich",
+      "version": "old",
+      "setup_ms": 48.5,
+      "collapsed_image_loads": 0,
+      "words": 101,
+      "actions": {
+        "expand": {
+          "render_ms": 13,
+          "max_frame_ms": 50.099999999999966,
+          "whole_svg_reads": 0,
+          "bbox_reads": 1
+        },
+        "pan": {
+          "render_ms": 176.70000000298023,
+          "max_frame_ms": 6.400000000000091,
+          "whole_svg_reads": 0,
+          "bbox_reads": 0
+        },
+        "zoom": {
+          "render_ms": 214,
+          "max_frame_ms": 37.59999999999991,
+          "whole_svg_reads": 0,
+          "bbox_reads": 0
+        },
+        "create": {
+          "render_ms": 5.899999998509884,
+          "max_frame_ms": 6.400000000000091,
+          "whole_svg_reads": 0,
+          "bbox_reads": 1
+        }
+      }
+    },
+    {
+      "case": "url-rich",
+      "version": "new",
+      "setup_ms": 42.69999999552965,
+      "collapsed_image_loads": 0,
+      "words": 101,
+      "actions": {
+        "expand": {
+          "render_ms": 12.399999998509884,
+          "max_frame_ms": 25,
+          "whole_svg_reads": 0,
+          "bbox_reads": 1
+        },
+        "pan": {
+          "render_ms": 184.5,
+          "max_frame_ms": 6.400000000000091,
+          "whole_svg_reads": 0,
+          "bbox_reads": 0
+        },
+        "zoom": {
+          "render_ms": 186.70000000298023,
+          "max_frame_ms": 6.400000000000091,
+          "whole_svg_reads": 0,
+          "bbox_reads": 0
+        },
+        "create": {
+          "render_ms": 5.600000001490116,
+          "max_frame_ms": 6.400000000000091,
+          "whole_svg_reads": 0,
+          "bbox_reads": 1
+        }
+      }
+    },
+    {
+      "case": "embedded-native",
+      "version": "old",
+      "setup_ms": 142.5,
+      "collapsed_image_loads": 0,
+      "words": 101,
+      "actions": {
+        "expand": {
+          "render_ms": 35.600000001490116,
+          "max_frame_ms": 56.200000000000045,
+          "whole_svg_reads": 0,
+          "bbox_reads": 1
+        },
+        "pan": {
+          "render_ms": 178.10000000149012,
+          "max_frame_ms": 6.5,
+          "whole_svg_reads": 0,
+          "bbox_reads": 0
+        },
+        "zoom": {
+          "render_ms": 187,
+          "max_frame_ms": 6.5,
+          "whole_svg_reads": 0,
+          "bbox_reads": 0
+        },
+        "create": {
+          "render_ms": 4.300000004470348,
+          "max_frame_ms": 37.5,
+          "whole_svg_reads": 0,
+          "bbox_reads": 1
+        }
+      }
+    },
+    {
+      "case": "embedded-native",
+      "version": "new",
+      "setup_ms": 136.10000000149012,
+      "collapsed_image_loads": 0,
+      "words": 101,
+      "actions": {
+        "expand": {
+          "render_ms": 35.599999994039536,
+          "max_frame_ms": 74.90000000000009,
+          "whole_svg_reads": 0,
+          "bbox_reads": 1
+        },
+        "pan": {
+          "render_ms": 181.59999999403954,
+          "max_frame_ms": 6.399999999999864,
+          "whole_svg_reads": 0,
+          "bbox_reads": 0
+        },
+        "zoom": {
+          "render_ms": 182.59999999403954,
+          "max_frame_ms": 6.5,
+          "whole_svg_reads": 0,
+          "bbox_reads": 0
+        },
+        "create": {
+          "render_ms": 4.399999998509884,
+          "max_frame_ms": 31.199999999999818,
+          "whole_svg_reads": 0,
+          "bbox_reads": 1
+        }
+      }
+    },
+    {
+      "case": "embedded-rich",
+      "version": "old",
+      "setup_ms": 288.1000000014901,
+      "collapsed_image_loads": 0,
+      "words": 101,
+      "actions": {
+        "expand": {
+          "render_ms": 148.20000000298023,
+          "max_frame_ms": 99.89999999999998,
+          "whole_svg_reads": 0,
+          "bbox_reads": 1
+        },
+        "pan": {
+          "render_ms": 183.10000000149012,
+          "max_frame_ms": 6.599999999999909,
+          "whole_svg_reads": 0,
+          "bbox_reads": 0
+        },
+        "zoom": {
+          "render_ms": 181.69999999552965,
+          "max_frame_ms": 6.5,
+          "whole_svg_reads": 0,
+          "bbox_reads": 0
+        },
+        "create": {
+          "render_ms": 4.699999995529652,
+          "max_frame_ms": 31.300000000000182,
+          "whole_svg_reads": 0,
+          "bbox_reads": 1
+        }
+      }
+    },
+    {
+      "case": "embedded-rich",
+      "version": "new",
+      "setup_ms": 281.6000000014901,
+      "collapsed_image_loads": 0,
+      "words": 101,
+      "actions": {
+        "expand": {
+          "render_ms": 96.79999999701977,
+          "max_frame_ms": 100.09999999999991,
+          "whole_svg_reads": 0,
+          "bbox_reads": 1
+        },
+        "pan": {
+          "render_ms": 184.60000000149012,
+          "max_frame_ms": 6.5,
+          "whole_svg_reads": 0,
+          "bbox_reads": 0
+        },
+        "zoom": {
+          "render_ms": 181.10000000149012,
+          "max_frame_ms": 6.5,
+          "whole_svg_reads": 0,
+          "bbox_reads": 0
+        },
+        "create": {
+          "render_ms": 4.899999998509884,
+          "max_frame_ms": 31.200000000000273,
+          "whole_svg_reads": 0,
+          "bbox_reads": 1
+        }
+      }
+    }
+  ],
+  "baseline": "Phase 1 user-tested working copy, before adaptive LOD and four-corner image selection",
+  "notes": "Single synthetic Chromium run (13 images), not a guarantee of real SiYuan frame rate; url cases represent short image references."
+}
