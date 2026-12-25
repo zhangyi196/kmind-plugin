@@ -31,7 +31,7 @@ INIT=r'''async ({count,rich,mode})=>{
  const images=Array.from({length:count},(_,i)=>`<p><img src="/images/${i}.jpg" width="180" height="135"></p>`).join('');
  const children=rich?[{data:{text:images,richText:true},children:[]}]:Array.from({length:count},(_,i)=>({data:{text:'image'+i,image:location.origin+`/images/${i}.jpg`,imageSize:{width:1600,height:1200}},children:[]}));
  const data={data:{text:'root'},children:[{data:{text:'branch'},children}]};
- window.started=performance.now();window.map=new MindMap({imageViewportOptimization:mode!=='old',el:document.getElementById('map'),data});
+ window.started=performance.now();window.map=new MindMap({imageViewportOptimization:mode!=='old',imageIdlePrewarm:false,el:document.getElementById('map'),data});
  await new Promise(resolve=>map.on('node_tree_render_end',resolve));
  window.originalData=JSON.stringify(map.getData());window.cache=module.exports('kmind-image-performance').manager(map);
 }'''

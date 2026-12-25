@@ -157,7 +157,10 @@ with sync_playwright() as playwright:
     page.evaluate("Object.defineProperty(window,'indexedDB',{get(){throw Error('Storage disabled')}});window.module={exports:{}}")
     page.add_script_tag(url=origin+'/engine/optimized')
     page.evaluate(INIT, {'count':3});settle(page,'optimized')
-    assert page.evaluate("module.exports('kmind-image-performance').manager(map).stats.thumbnails===3")
+    # First previews can now arrive while fit is changing the camera,
+    # followed by the settled display tier. All three must become usable.
+    fallback=page.evaluate("(()=>{const c=module.exports('kmind-image-performance').manager(map);return {stats:{...c.stats},ready:[...c.records.values()].filter(r=>r.displayed&&r.currentKey===r.wantedKey&&r.targets[0].getAttribute('href').startsWith('data:image/webp')).length}})()")
+    assert 3<=fallback['stats']['thumbnails']<=6 and fallback['stats']['diskHits']==0 and fallback['ready']==3, fallback
     assert page.evaluate('JSON.stringify(map.getData())===originalData')
     print('Storage unavailable: in-memory thumbnails and document data passed.',flush=True)
     context.close();browser.close()

@@ -6,15 +6,23 @@ const service = createImagePerformance({setTimeout,clearTimeout});
 const listeners = new Map(), events = new Map();
 const map = {opt:{},el:{addEventListener:(name,fn)=>listeners.set(name,fn),removeEventListener:(name,fn)=>{if(listeners.get(name)===fn)listeners.delete(name)}},on:(name,fn)=>events.set(name,fn),off:(name,fn)=>{if(events.get(name)===fn)events.delete(name)}};
 const cache = service.manager(map);
-for(let i=0;i<130;i++)cache.entries.set('image-'+i,{bytes:100});
+for(let i=0;i<322;i++)cache.entries.set('image-'+i,{bytes:100});
 cache.trim();
-assert.equal(cache.entries.size,128);
+assert.equal(cache.entries.size,320);
 assert.equal(cache.entries.has('image-0'),false);
 assert.equal(cache.entries.has('image-1'),false);
-assert.equal(cache.entries.has('image-129'),true);
+assert.equal(cache.entries.has('image-321'),true);
+cache.entries.clear();
+// Decoded refs are evicted separately, so a costly decoded surface need
+// not discard its small encoded preview.
+for(let i=0;i<7;i++)cache.entries.set('decoded-'+i,{bytes:100,decodedBytes:8*1024*1024,keeper:{}});
+cache.trim();
+assert.equal(cache.entries.size,7);
+assert.equal(cache.entries.get('decoded-0').keeper,null);
+assert.equal(cache.stats.retainedDecodedBytes,48*1024*1024);
 cache.entries.clear();
 cache.entries.set('pending',{bytes:0});
-cache.entries.set('too-large',{bytes:20*1024*1024});
+cache.entries.set('too-large',{bytes:30*1024*1024});
 cache.trim();assert.equal(cache.entries.has('pending'),true);assert.equal(cache.entries.has('too-large'),false);
 assert.equal(service.rasterSource('assets/example.png'),true);
 assert.equal(service.rasterSource('pictures/example.jpg'),true);
@@ -32,6 +40,18 @@ const exported={localName:'image',attrs:{'data-kmind-original-src':marker,href:'
 service.restoreOriginals({querySelectorAll(selector){return selector.includes('original-src')?[exported]:[]}});
 assert.equal(exported.attrs.href,largeSource);assert.equal(exported.attrs['data-kmind-original-src'],undefined);
 cache.releaseMarker(marker);assert.equal(cache.sourceTokens.size,0);cache.originalMarker(largeSource);
+// Inline originals use one short canonical cache key instead of hashing a
+// giant Base64 string for every tier/frame. Release it when its last node goes.
+const prefix=cache.sourcePrefix(largeSource);
+assert.ok(prefix.length<100);assert.equal(cache.sourcePrefix(largeSource),prefix);
+// A collision in samples must never show another document's picture.
+const different=largeSource.slice(0,500)+'b'+largeSource.slice(501);
+assert.notEqual(cache.sourcePrefix(different),prefix);
+cache.records.set('owner',{cachePrefix:prefix,visible:false});
+cache.entries.set(prefix+'\n128',{source:largeSource,prefix,settled:true,bytes:100});
+cache.trim();assert.equal(cache.entries.has(prefix+'\n128'),true);
+cache.records.delete('owner');cache.trim();
+assert.equal(cache.entries.has(prefix+'\n128'),false);assert.equal(cache.sourceKeys.size,0);
 cache.entries.set('cached',{bytes:100});events.get('afterExecCommand')('SET_NODE_IMAGE');assert.equal(cache.entries.size,0);
 let cancelled=0,settled=0;
 cache.controllers.add({abort(){cancelled++}});
@@ -49,7 +69,13 @@ console.log('Image performance: cache bounds, oldest-entry eviction, image inval
  const paused=service.manager(map);paused.lastViewChange=Date.now();
  const pending=paused.request('assets/panning.png',100,100,()=>true);
  assert.equal(paused.active,0);assert.equal(paused.queue.length,1);assert.notEqual(paused.resumeTimer,null);
+ // An urgent low-tier job bypasses the pause, even while another HQ job is queued.
+ paused.build=async task=>task.src+'-preview';
+ const urgent=paused.request('assets/entering.png',100,100,()=>true,[128],()=>4,true);
+ assert.equal(await urgent,'assets/entering.png-preview');
+ assert.equal(paused.stats.motionRequests,1);
+ assert.equal(paused.queue.length,1);
  paused.dispose();assert.equal(await pending,'assets/panning.png');
  assert.equal(events.size,0);assert.equal(listeners.size,0);
- console.log('Viewport scheduling: offscreen queued work is skipped and panning pauses new processing without leaving pending promises.');
+ console.log('Viewport scheduling: offscreen queued work is skipped and motion pauses HQ work but urgent first previews bypass the pause; no pending promises remain.');
 })().catch(error=>{console.error(error);process.exitCode=1;});
