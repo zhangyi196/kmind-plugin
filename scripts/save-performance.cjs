@@ -1,7 +1,7 @@
 'use strict';
 function createSavePerformance(env = globalThis) {
   const parsed = new WeakMap(), tags = new WeakMap(), serialized = new WeakMap();
-  const roots = new WeakMap(), queues = new Map(), editors = new WeakMap();
+  const roots = new WeakMap(), queues = new Map(), editors = new WeakMap(), observers = new WeakMap();
   let serial = 0, worker = null, workerURL = null, disabled = false;
   const pending = new Map(), workerKeys = new Set();
   const stats = {serializations:0, workerSerializations:0, fullTransfers:0, metadataTransfers:0, fallbackSerializations:0, writes:0, coalesced:0};
@@ -91,6 +91,17 @@ function createSavePerformance(env = globalThis) {
     if(kind==='plugin')return '/data/storage/petal/kmind/'+options.name+'.kmind';
     return '/data/'+(options.doctreeDocPath||('assets/kmind-doctree-'+(options.type==='sy-doctree-outlinedoc-dom'?'outlinedoc':'doc')+'-'+options.syDocId+'.kmind'));
   }
+  // Notify only for the snapshot actually written by the queue, never for a
+  // coalesced caller's discarded snapshot. A resource task cannot delay a save.
+  function observe(map,listener) {observers.set(map,listener);return ()=>observers.delete(map);}
+  async function observedWrite(data,options,write) {
+    let result;
+    try {result=await write();return result;}
+    finally {
+      const listener=options.app&&observers.get(options.app);
+      if(listener)try {listener(data,result===true,options);}catch(error){console.error('[KMind] Save observer',error);}
+    }
+  }
   function enqueue(key,write,options={}) {
     let q=queues.get(key);
     if(!q){q={pending:null,running:false,timer:null,first:0};queues.set(key,q);}
@@ -122,9 +133,12 @@ function createSavePerformance(env = globalThis) {
     serialize(data,true).then(result=>{if(!e.disposed&&version===e.publish)ctx.handlePublish(result.text);}).catch(error=>console.error('[KMind] Synchronization failed',error));
   }
   function onData(ctx,storage,event) {
-    if(!ctx.isNewKMind&&ctx.dataChangeNum===0){ctx.dataChangeNum++;return;}
+    const first=!ctx.isNewKMind&&ctx.dataChangeNum===0;
     ctx.dataChangeNum++;
+    if(first&&!ctx.kmindResourcesRecordEdit)return;
     const data=ctx.mindMap.getData(true);
+    const edited=ctx.kmindResourcesRecordEdit?.(data);
+    if(first&&!edited||!edited&&ctx.kmindResourcesProtectView?.())return;
     ctx.$store.commit('setMindMapDataObject',data);
     const e=editorState(ctx);e.publish++;
     void storage.e(data,{...ctx.injectConfig,app:ctx.mindMap,kmindIncludeText:!!ctx.senderId});
@@ -132,7 +146,8 @@ function createSavePerformance(env = globalThis) {
     e.timer=env.setTimeout(()=>{e.timer=null;if(e.disposed)return;ctx.handleSaveHistory();publish(ctx);ctx.handleUpdateDocTreeKMindSearchBlock(ctx.injectConfig);},450);
   }
   function onView(ctx,storage,view) {
-    if(ctx.dataChangeNum===1)return;
+    ctx.kmindResourcesViewChanged?.();
+    if(ctx.dataChangeNum===1||ctx.kmindResourcesProtectView?.())return;
     // No getData(), JSON round trip, history entry, or mirror payload for camera moves.
     void storage.d({view},{...ctx.injectConfig,app:ctx.mindMap});
   }
@@ -147,6 +162,6 @@ function createSavePerformance(env = globalThis) {
     flush();
   }
   if(env.addEventListener){env.addEventListener('pagehide',flush);env.addEventListener('beforeunload',flush);}
-  return {stats,clone,documentData,setDocument,mergeDocument,fullDocument,resetDocument,serialize,resourceKey,enqueue,flush,onData,onView,disposeEditor,failWorker};
+  return {stats,clone,documentData,setDocument,mergeDocument,fullDocument,resetDocument,serialize,resourceKey,enqueue,observe,observedWrite,flush,publish,onData,onView,disposeEditor,failWorker};
 }
 module.exports = createSavePerformance;

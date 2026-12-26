@@ -61,7 +61,7 @@ with tempfile.TemporaryDirectory(prefix='kmind-resources-test-') as td:
        {data:{uid:'second',text:'second',image:images[2],imageSize:{width:80,height:80}},children:[]}],view:{x:5},layout:'logicalStructure'};
      const before=JSON.stringify(doc),started=performance.now();
      const plan=resources.scan(doc,s=>s.startsWith('data:image/'));
-     const result=await resources.stage(doc);
+     const result=await resources.stage(doc,{owner:{key:'kernel-first',title:'示例'}});
      assert(JSON.stringify(doc)===before,'Original object changed');
      assert(result.refs.size===3&&result.plan.count===4,'dedupe / rich scan');
      const paths=[...result.refs.values()];
@@ -85,7 +85,7 @@ with tempfile.TemporaryDirectory(prefix='kmind-resources-test-') as td:
    print(json.dumps(result,ensure_ascii=False),flush=True)
    result['branch13']=page.evaluate(r"""async images=>{
      const doc={root:{data:{text:'Root'},children:[{data:{text:'13 artists',expand:false},children:images.slice(0,13).map((image,i)=>({data:i%2?{text:'<p>reference<img src="'+image+'" width="180" height="135"></p>',richText:true}:{text:'reference',image,imageSize:{width:640,height:480}},children:[]}))}]}};
-     const before=new Blob([JSON.stringify(doc)]).size,t0=performance.now(),migrated=await resources.stage(doc);
+     const before=new Blob([JSON.stringify(doc)]).size,t0=performance.now(),migrated=await resources.stage(doc,{owner:{key:'kernel-13',title:'示例'}});
      const time=performance.now()-t0,after=new Blob([JSON.stringify(migrated.doc)]).size;
      if(migrated.plan.count!==13||migrated.refs.size!==13)throw Error('13 images not migrated');
      if(JSON.stringify(await resources.complete(migrated.doc))!==JSON.stringify(doc))throw Error('13-image complete export changed');
@@ -126,11 +126,33 @@ with tempfile.TemporaryDirectory(prefix='kmind-resources-test-') as td:
      assert(onDisk.root.children[0].data.imageSize.custom&&onDisk.root.children[0].data.imageSize.width===320,'size changed');
      assert(onDisk.root.children[1].data.expand===false,'fold changed');
      assert(map.getData(true).root.children[0].data.image===onDisk.root.children[0].data.image,'live/disk mismatch');
-     assert(map.opt.kmindShouldPrepareImage(images[2]),'new image not opted in');
-     const url=await map.opt.kmindPrepareImage(images[2]);assert(url.startsWith('/assets/'),'new image not prepared');
-     const node=map.renderer.root.children[0];map.execCommand('SET_NODE_IMAGE',node,{url,width:320,height:240,custom:true});
-     await new Promise(r=>setTimeout(r,900));
+     assert(!map.opt.kmindShouldPrepareImage(images[2]),'paste must not wait for asset IO');
+     const node=map.renderer.root.children[0];
+     map.execCommand('SET_NODE_IMAGE',node,{url:images[2],width:320,height:240,custom:true});
+     assert(map.getData(true).root.children[0].data.image===images[2],'inline preview not immediate');
+     await new Promise(r=>setTimeout(r,350));
+     const historyLength=map.command.history.length,historyIndex=map.command.activeHistoryIndex;
+     for(let i=0;i<120;i++){if(map.getData(true).root.children[0].data.image.startsWith('/assets/'))break;await new Promise(r=>setTimeout(r,100));}
+     await new Promise(r=>setTimeout(r,500));
+     const url=map.getData(true).root.children[0].data.image;
+     assert(url.startsWith('/assets/'),'default automatic migration did not run: '+JSON.stringify(notices));
+     assert(map.command.history.length===historyLength&&map.command.activeHistoryIndex===historyIndex,'automatic migration added undo step');
      onDisk=JSON.parse(await (await resources.io.read(file)).text());assert(onDisk.root.children[0].data.image===url,'new image not persisted');
+     const list=async()=> (await resources.io.post('/api/filetree/listDocsByPath',{notebook:book.id,path:'/',maxListCount:100000})).files;
+     const docs=(await list()).filter(f=>/^图片引用-Synthetic map owner-\d{2}\/\d{2}\/\d{2}-\d{2}\.\d{2}-[a-f0-9]{16}$/.test(f.name));
+     assert(docs.length===1,'manual and auto saves did not share an index: '+JSON.stringify(await list()));
+     const registry=docs[0],text=async()=> (await resources.io.post('/api/block/getBlockKramdown',{id:registry.id,mode:'md'})).kramdown;
+     const stamp=registry.id.slice(2,4)+'/'+registry.id.slice(4,6)+'/'+registry.id.slice(6,8)+'-'+registry.id.slice(8,10)+'.'+registry.id.slice(10,12);
+     assert(registry.name.includes('-'+stamp+'-')&&registry.path==='/'+registry.id+'.sy','incorrect timestamp or nested document');
+     const markdown=await text();
+     assert(markdown.includes(url.slice(1))&&markdown.split('[KMind 原图]').length===4,'missing or duplicate links '+markdown);
+     const owner=await resources.registryOwner(ctx,onDisk,saves,backend);
+     await resources.io.post('/api/filetree/renameDocByID',{id,title:'改名后的导图'});
+     const renamed=await resources.registryOwner(ctx,onDisk,saves,backend);
+     assert(owner.key===renamed.key&&renamed.title==='改名后的导图','owner title mismatch');
+     const same=await resources.register([url],resources.io,renamed);
+     assert(same===registry.id&&(await list()).some(f=>f.id===same&&f.name===registry.name.replace('Synthetic map owner','改名后的导图')),'rename duplicated index');
+     assert((await text()).split('[KMind 原图]').length===4,'duplicate links after rename');
      // Restore the first verified backup and keep the current version separately.
      notices.length=0;await listeners.get('kmindResourcesRestore')();
      assert(success(),JSON.stringify(notices));
@@ -153,7 +175,7 @@ with tempfile.TemporaryDirectory(prefix='kmind-resources-test-') as td:
      const rolled=JSON.parse(await (await resources.io.read(file)).text());
      assert(rolled.root.children[0].data.image===images[0]&&rolled.root.data.text==='edited during confirmation','disk rollback failed');
      resources.dispose(ctx);saves.disposeEditor(ctx);map.destroy();
-     return {migration:true,confirmed_save:true,new_image:true,restored:true,concurrent_edit_preserved:true,failed_write_rolled_back:true,registry_id:book.id,before_bytes:new Blob([JSON.stringify(original)]).size,restored_bytes:new Blob([JSON.stringify(onDisk)]).size};
+     return {single_registry:true,rename:true,migration:true,confirmed_save:true,new_image:true,restored:true,concurrent_edit_preserved:true,failed_write_rolled_back:true,registry_id:book.id,before_bytes:new Blob([JSON.stringify(original)]).size,restored_bytes:new Blob([JSON.stringify(onDisk)]).size};
    }""",images)
    result['missing_sync']=page.evaluate(r"""async image=>{
      const req=module.exports, MindMap=req('7145').a, decoded=await resources.io.decode(image);
@@ -164,7 +186,15 @@ with tempfile.TemporaryDirectory(prefix='kmind-resources-test-') as td:
      while(Date.now()<end&&!href().includes('%E5%9B%BE%E7%89%87%E5%BE%85%E5%90%8C%E6%AD%A5'))await new Promise(r=>setTimeout(r,50));
      if(!href().includes('%E5%9B%BE%E7%89%87%E5%BE%85%E5%90%8C%E6%AD%A5'))throw Error('Missing placeholder unavailable: '+href().slice(0,100));
      if(map.getData(true).root.data.image!==missing)throw Error('Persisted missing resource changed');
-     const url=await resources.asset(image);await resources.register([url]);
+     // A cold module has no in-memory registry state. This image is protected
+     // exclusively by an appended link when the real cleaner runs below.
+     const url=await resources.asset(image);
+     delete req.c['kmind-image-resources'];
+     const fresh=req('kmind-image-resources');
+     const registry=(await fresh.io.post('/api/notebook/lsNotebooks',{})).notebooks.find(b=>b.name===fresh.REGISTRY);
+     const list=async()=> (await fresh.io.post('/api/filetree/listDocsByPath',{notebook:registry.id,path:'/',maxListCount:100000})).files;
+     const before=await list(),registryId=await fresh.register([url],fresh.io,{key:'kernel-13',title:'示例'});
+     if((await list()).length!==before.length||!before.some(f=>f.id===registryId))throw Error('cold append duplicated registry');
      const retry=Date.now()+12000;
      while(Date.now()<retry&&(href().includes('%E5%9B%BE%E7%89%87%E5%BE%85%E5%90%8C%E6%AD%A5')||!href()))await new Promise(r=>setTimeout(r,50));
      if(href().includes('%E5%9B%BE%E7%89%87%E5%BE%85%E5%90%8C%E6%AD%A5')||!href())throw Error('Missing resource was not retried');

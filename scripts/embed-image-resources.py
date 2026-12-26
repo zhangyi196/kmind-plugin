@@ -1,4 +1,4 @@
-"""Embed the opt-in resource migration into the shipped desktop/widget Vue and engine chunks."""
+"""Embed verified automatic resource migration into the shipped desktop/widget Vue and engine chunks."""
 from pathlib import Path
 import re
 root=Path(__file__).resolve().parents[1]
@@ -52,5 +52,28 @@ for filename in ['index.js','app/js/chunk-df089062.js','app/js/chunk-034978b9.js
         # Capture the target before any async resource upload; don't redirect a paste to a different node.
         new='/* KMIND_RESOURCE_PASTE */await (async()=>{const targets=[...this.activeNodeList],map=this.mindMap;if(!map.opt.kmindShouldPrepareImage||!map.opt.kmindShouldPrepareImage('+target+'.url)){'+old+';return;}const previous=targets.map(node=>node.getData("image"));if(targets.length)'+target+'.url=await map.opt.kmindPrepareImage('+target+'.url);targets.forEach((node,i)=>{if(!map.opt.readonly&&node.group&&node.group.node&&node.group.node.isConnected&&node.getData("image")===previous[i])map.execCommand("SET_NODE_IMAGE",node,{url:'+target+'.url,title:"",width:'+target+'.size.width,height:'+target+'.size.height})})})()'
         s=once(s,old,new,filename)
+    if ui:
+        # Explicit save can also be the first successful save of an imported/edited map.
+        old='const data=this.mindMap.getData(true);'
+        if 'this.kmindResourcesRecordEdit?.(data);' not in s:
+            s=once(s,old,old+'this.kmindResourcesRecordEdit?.(data);',filename)
+        # Reactive status in More; retry is available in addition to manual migration.
+        vm,el=('e','t') if filename=='index.js' else ('t','e')
+        if 'kmindResourcesRetry")' not in s:
+            anchor=el+'("ToolbarNodeBtnList",{attrs:{dir:"v",list:'+vm+'.verticalList},nativeOn:{click:function('+el+'){'+vm+'.popoverShow=!1}}}),'
+            extra='kmindImageResources.supported('+vm+'.injectConfig.type)&&'+vm+'.$store.state.kmindImageResourceStatus?'+el+'("div",{staticClass:"toolbarBtn",staticStyle:{width:"100%","margin-right":"0","white-space":"normal"}},['+el+'("span",{staticClass:"text"},['+vm+'._v('+vm+'.$store.state.kmindImageResourceStatus)])]):'+vm+'._e(),'
+            extra+='kmindImageResources.supported('+vm+'.injectConfig.type)&&'+'['+'"图片优化未完成，可重试","导图保存失败，可重试"'+'].includes('+vm+'.$store.state.kmindImageResourceStatus)?'+el+'("div",{staticClass:"toolbarBtn",staticStyle:{width:"100%","margin-right":"0",cursor:"pointer"},on:{click:()=>{'+vm+'.popoverShow=!1;'+vm+'.$bus.$emit("kmindResourcesRetry")}}},['+el+'("span",{staticClass:"text"},['+vm+'._v("重试图片优化")])]):'+vm+'._e(),'
+            s=once(s,anchor,anchor+extra,filename)
+        s=s.replace(vm+'.$store.state.kmindImageResourceStatus==="图片优化未完成，可重试"','["图片优化未完成，可重试","导图保存失败，可重试"].includes('+vm+'.$store.state.kmindImageResourceStatus)')
+    if filename=='index.js':
+        # Use the native global settings form and persisted global.kmindconf.
+        if 'autoOptimizeImageResources:!0' not in s:
+            s=once(s,'newKmindAutoZenMode:!0,','autoOptimizeImageResources:!0,newKmindAutoZenMode:!0,',filename)
+        if 'expression:"config.autoOptimizeImageResources"' not in s:
+            anchor='t("el-form-item",{attrs:{label:e.t("globalConfig.autoReadOnlyMode")}},[t("el-switch",{model:{value:e.config.openKmindAutoReadOnlyMode,callback:function(t){e.$set(e.config,"openKmindAutoReadOnlyMode",t)},expression:"config.openKmindAutoReadOnlyMode"}})],1)'
+            extra=',t("el-form-item",{attrs:{label:e.t("globalConfig.autoOptimizeImageResources")}},[t("el-switch",{model:{value:!1!==e.config.autoOptimizeImageResources,callback:function(t){e.$set(e.config,"autoOptimizeImageResources",t)},expression:"config.autoOptimizeImageResources"}})],1)'
+            s=once(s,anchor,anchor+extra,filename)
+            s=once(s,'"autoReadOnlyMode":"自动进入只读模式"','"autoReadOnlyMode":"自动进入只读模式","autoOptimizeImageResources":"自动优化图片资源"',filename)
+            s=once(s,'"autoReadOnlyMode":"Auto Enter Read-only Mode"','"autoReadOnlyMode":"Auto Enter Read-only Mode","autoOptimizeImageResources":"Automatically optimize image resources"',filename)
     p.write_text(s,'utf-8',newline='');print('Embedded resource separation:',filename)
 

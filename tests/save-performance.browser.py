@@ -28,7 +28,7 @@ class Handler(BaseHTTPRequestHandler):
  def log_message(self,*_):pass
 server=ThreadingHTTPServer(('127.0.0.1',0),Handler);Thread(target=server.serve_forever,daemon=True).start();origin=f'http://127.0.0.1:{server.server_port}'
 SETUP=r'''async ({version,widget})=>{
- const req=module.exports;window.writes=[];window.historyCalls=0;window.publishes=[];
+ const req=module.exports;window.kmindApi={globalConfig:{autoOptimizeImageResources:false}};window.writes=[];window.historyCalls=0;window.publishes=[];
  req.m['0e71']=function(m,exports){Object.assign(exports,{getBlockAttrs:async()=>({code:0,data:{}}),setBlockAttrs:async()=>({code:0}),putFile:async options=>{writes.push(options);await new Promise(r=>setTimeout(r,20));return {code:0}}})};delete req.c['0e71'];
  const store=req('c0d6')[widget?'a':'b'],storage=req('365c'),save=req.m['kmind-save-performance']?req('kmind-save-performance'):null;
  const image=await(await fetch('/payload')).json();

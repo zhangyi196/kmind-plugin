@@ -56,6 +56,15 @@ for filename in ['index.js','app/app.js','app/js/chunk-df089062.js']:
     m=m[:a]+'kmindSavePerformance.resourceKey("'+kind+'",t'+(','+info+'()' if kind=='widget' else '')+')'+m[b:]
    return m
   s=segment(s,'1e48',resource_keys)
+  def observe_write(m):
+   # Wrap the actual backend call within the coalescing queue.
+   return re.sub(r'manual=>kmindWrite(\w+)\(e,\{\.\.\.t,manualSave:manual\|\|t\.manualSave\}\)',lambda q:'manual=>kmindSavePerformance.observedWrite(e,t,()=>kmindWrite'+q[1]+'(e,{...t,manualSave:manual||t.manualSave}))',m)
+  s=segment(s,'1e48',observe_write)
+ # Resource progress is per editor/store, not shared across open maps.
+ if filename!='app/js/chunk-df089062.js':
+  s=s.replace('mindMapDataJson:"{}",kmindDocumentData:null,','mindMapDataJson:"{}",kmindDocumentData:null,kmindImageResourceStatus:"",') if 'kmindImageResourceStatus:""' not in s else s
+  if 'setKmindImageResourceStatus(e,t)' not in s:
+   s=s.replace('setMindMapDataObject(e,t){','setKmindImageResourceStatus(e,t){e.kmindImageResourceStatus=t},setMindMapDataObject(e,t){')
  s=s.replace('this.$bus.$off("data_change",this.kmindSaveDataHandler);this.$bus.$off("view_data_change",this.kmindSaveViewHandler);', 'this.kmindSaveDataHandler&&this.$bus.$off("data_change",this.kmindSaveDataHandler);this.kmindSaveViewHandler&&this.$bus.$off("view_data_change",this.kmindSaveViewHandler);')
  s=s.replace('await kmindSavePerformance.serialize(e)', 'await kmindSavePerformance.serialize(e,!!t.kmindIncludeText)')
  p.write_text(s,'utf-8',newline='');print('Embedded save optimization:',filename)
